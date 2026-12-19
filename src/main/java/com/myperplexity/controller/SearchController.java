@@ -1,17 +1,17 @@
 package com.myperplexity.controller;
 
 import com.myperplexity.service.SearchService;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
 /**
  * 클라이언트(브라우저/index.html)의 검색 요청을 받아 SearchService로 넘기는 컨트롤러
  */
-@Controller
+@RestController
 @RequestMapping("/api")
 public class SearchController {
     private final SearchService searchService;

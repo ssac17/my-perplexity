@@ -4,6 +4,10 @@ import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.service.AiServices;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 /**
  * 실시간 웹 검색(RAG)과 로컬 LLM(Ollama)을 연결해 답변을 생성하는 서비스 클래스
  */
@@ -38,6 +42,9 @@ public class SearchService {
      * @return 출처 번호와 URL이 포함된 LLM 답변 문자열
      */
     public String ask(String query) {
-        return assistant.search(query);
+        String today = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy년 MM월 dd일"));
+        String enhancedQuery = today + " " + query;
+
+        return assistant.search(enhancedQuery, today);
     }
 }

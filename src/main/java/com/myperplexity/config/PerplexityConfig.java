@@ -22,6 +22,7 @@ public class PerplexityConfig {
     private String ollamaBaseUrl;
 
     //ollama.model-name 값을 주입
+    @Value("${ollama.model-name}")
     private String ollamaModelName;
 
     //tavily.api-key 값을 주입
@@ -38,6 +39,7 @@ public class PerplexityConfig {
                 .baseUrl(ollamaBaseUrl)
                 .modelName(ollamaModelName)
                 .temperature(0.1) // 검색 기반 답변이므로 낮게 설정해 사실 위주로 출력
+                .numPredict(512) // 답변 길이 제한
                 .timeout(Duration.ofSeconds(120))
                 .build();
     }
@@ -56,7 +58,7 @@ public class PerplexityConfig {
         // LangChain4j의 RAG 파이프라인에 연결할 수 있도록 ContentRetriever로 래핑
         return WebSearchContentRetriever.builder()
                 .webSearchEngine(tavily)                // 위에서 만든 Tavily 엔진 연결
-                .maxResults(5)                          // 질문당 LLM에게 참고자료로 넘길 최대 검색 결과 개수
+                .maxResults(3)                          // 질문당 LLM에게 참고자료로 넘길 최대 검색 결과 개수
                 .build();
     }
 }
